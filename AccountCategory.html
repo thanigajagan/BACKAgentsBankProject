@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Category</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<body style="background-image: url('assets/background.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+
+  <style>
+
+    body {
+      background-color: #e8fce8; /* Light pastel green */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+
+    .page-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #004d00;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .form-card {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 30px;
+      background-color: #ffffffd9;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .account-option {
+      border: 2px solid #66cc66;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      cursor: pointer;
+      background-color: #f7fff7;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .account-option.selected {
+      border-color: #004d00;
+      background-color: #ccffcc;
+    }
+
+    .terms-box {
+      border: 1px solid #66cc66;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 15px;
+      cursor: pointer;
+      background-color: #f0fff0;
+      font-weight: 500;
+      color: #004d00;
+    }
+
+    .terms-content {
+      display: none;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      color: #333;
+      text-align: justify;
+      border: 1px solid #b7f5b7;
+      padding: 10px;
+      border-radius: 8px;
+      background-color: #f7fff7;
+    }
+
+    .checkbox-container {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-outline-custom {
+      border: 2px solid #66cc66;
+      background-color: transparent;
+      color: #000;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 12px 20px;
+      width: 100%;
+      margin-bottom: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-custom:hover {
+      background-color: #ccffcc;
+      border-color: #33cc33;
+      transform: scale(1.02);
+    }
+
+    .btn-proceed-active {
+      background-color: #004d00;
+      color: #fff;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-title">Account Category</div>
+
+  <div class="form-card">
+    <!-- Account Options -->
+    <div class="account-option" id="dLiteAccount">
+      D-Lite SB Account - MAB Rs.1000
+    </div>
+    <div class="account-option" id="eRainbowAccount">
+      E-Rainbow SB Account - SB/FD MAB Rs. 3000
+    </div>
+
+    <!-- Terms and Conditions -->
+    <div class="terms-box" id="termsBox">Click to Read Terms and Conditions</div>
+    <div class="terms-content" id="termsContent">
+      By selecting this account type, you agree to the Bank Agents Bank terms and conditions. Your account will be subject to all rules and regulations of the bank.
+    </div>
+
+    <div class="checkbox-container">
+      <input type="checkbox" id="agreeCheckbox">
+      <label for="agreeCheckbox">I have read and agree to the Terms and Conditions</label>
+    </div>
+
+    <!-- Proceed Button -->
+    <button class="btn-outline-custom" id="proceedBtn" disabled>Proceed</button>
+  </div>
+
+  <script>
+    const dLite = document.getElementById('dLiteAccount');
+    const eRainbow = document.getElementById('eRainbowAccount');
+    const termsBox = document.getElementById('termsBox');
+    const termsContent = document.getElementById('termsContent');
+    const agreeCheckbox = document.getElementById('agreeCheckbox');
+    const proceedBtn = document.getElementById('proceedBtn');
+
+    let selectedAccount = null;
+
+    // Toggle Terms content
+    termsBox.addEventListener('click', () => {
+      termsContent.style.display = termsContent.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // Select account function
+    function selectAccount(account) {
+      selectedAccount = account;
+      if (account === 'dLite') {
+        dLite.classList.add('selected');
+        eRainbow.classList.remove('selected');
+      } else {
+        eRainbow.classList.add('selected');
+        dLite.classList.remove('selected');
+      }
+      validateProceed();
+    }
+
+    dLite.addEventListener('click', () => selectAccount('dLite'));
+    eRainbow.addEventListener('click', () => selectAccount('eRainbow'));
+
+    // Enable Proceed only if account selected and checkbox ticked
+    function validateProceed() {
+      if (selectedAccount && agreeCheckbox.checked) {
+        proceedBtn.disabled = false;
+        proceedBtn.classList.add('btn-proceed-active');
+      } else {
+        proceedBtn.disabled = true;
+        proceedBtn.classList.remove('btn-proceed-active');
+      }
+    }
+
+    agreeCheckbox.addEventListener('change', validateProceed);
+
+    // Proceed button click
+    proceedBtn.addEventListener('click', () => {
+      alert("You have successfully selected the account category!");
+      window.location.href = "home.html"; // Redirect to home or next workflow page
+    });
+    // Proceed button click
+proceedBtn.addEventListener('click', () => {
+  // Show alert with custom message
+  alert("Your account category has been selected and your account will be created soon.");
+  // Optionally, redirect to home after message
+  window.location.href = "home.html";
+});
+
+  </script>
+  
+</body>
+</html>

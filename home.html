@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Back Agents Bank - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: url('assets/background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+    }
+    body::before {
+      content:'';
+      position: fixed; top:0; left:0;
+      width:100%; height:100%;
+      background-color: rgba(232,252,232,0.4); /* mint overlay */
+      z-index: -1;
+    }
+
+    .header {
+      text-align: center;
+      padding: 30px 20px 10px 20px;
+    }
+
+    .header h1 {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-size: 2.8rem;
+      color: #004d00;
+      margin-bottom: 15px;
+    }
+
+    .header img {
+      height: 120px; /* logo size */
+      width: auto;
+      display: block;
+      margin: 0 auto 30px auto;
+    }
+
+    .card-container {
+      max-width: 400px;
+      margin: 0 auto 50px auto;
+    }
+
+    .service-card {
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      background-color: #ffffffd9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .service-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 2px solid #90ee90; /* light green outline */
+      background-color: transparent;
+      color: black;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .service-btn:hover {
+      background-color: #90ee90;
+      color: white;
+    }
+
+    .or-text {
+      margin: 0;
+      font-weight: bold;
+      color: #004d00;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header: Bank Name + Logo -->
+  <div class="header">
+    <h1>Back Agents Bank</h1>
+    <img src="assets/logo.png" alt="Bank Logo">
+  </div>
+
+  <!-- Card with Service Buttons -->
+  <div class="card-container">
+    <div class="service-card">
+      <button class="service-btn" onclick="location.href='MobileRegistration.html'">Mobile Banking Registration</button>
+      <p class="or-text">OR</p>
+      <button class="service-btn" onclick="location.href='OpenSavings.html'">Open Savings Account</button>
+      <p class="or-text">OR</p>
+      <button class="service-btn" onclick="location.href='FastTag.html'">NETC Fast Tag</button>
+    
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Banking - Customer Details</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<body style="background-image: url('assets/background.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+
+  <style>
+    body {
+      background-color: #e8fce8; /* Light pastel green */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+
+    .page-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #004d00;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .form-card {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 30px;
+      background-color: #ffffffd9;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .form-control {
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-outline-custom {
+      border: 2px solid #66cc66; /* Light green outline */
+      background-color: transparent; /* No fill */
+      color: #000; /* Black text */
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 12px 20px;
+      width: 100%;
+      transition: all 0.3s ease;
+      margin-bottom: 10px;
+    }
+
+    .btn-outline-custom:hover {
+      background-color: #ccffcc;
+      border-color: #33cc33;
+      transform: scale(1.02);
+    }
+
+    .btn-create-active {
+      background-color: #004d00; /* Dark green */
+      color: #fff;
+      border: none;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.85rem;
+      display: none;
+      margin-bottom: 5px;
+    }
+
+    .next-btn-container {
+      text-align: center;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-title">Customer Details</div>
+
+  <div class="form-card">
+    <form id="customerForm">
+      <!-- Username -->
+      <input type="text" id="username" class="form-control" placeholder="Username" required>
+      <div class="error" id="usernameError">Username must be at least 3 letters.</div>
+
+      <!-- Bank Name -->
+      <input type="text" id="bankName" class="form-control" placeholder="Bank Name" required>
+      <div class="error" id="bankError">Enter valid bank name (at least 3 letters).</div>
+
+      <!-- IFSC Code -->
+      <input type="text" id="ifscCode" class="form-control" placeholder="IFSC Code" required>
+      <div class="error" id="ifscError">IFSC Code must be 4 letters followed by 7 digits (e.g. ABCD0123456).</div>
+
+      <!-- Bank Account Number -->
+      <input type="text" id="accountNumber" class="form-control" placeholder="Bank Account Number" required>
+      <div class="error" id="accountError">Account number must be 6-12 digits.</div>
+
+      <!-- Customer Rating -->
+      <input type="text" id="rating" class="form-control" placeholder="Customer Rating (1-5)" required>
+      <div class="error" id="ratingError">Enter rating from 1 to 5.</div>
+
+      <!-- Create Button -->
+      <div class="next-btn-container">
+        <button type="submit" class="btn-outline-custom" id="createBtn" disabled>Create</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const usernameRegex = /^[A-Za-z]{3,}$/;
+    const bankRegex = /^[A-Za-z\s]{3,}$/;
+    const ifscRegex = /^[A-Za-z]{4}[0-9]{7}$/;
+    const accountRegex = /^[0-9]{6,12}$/;
+    const ratingRegex = /^[1-5]$/;
+
+    const form = document.getElementById('customerForm');
+    const createBtn = document.getElementById('createBtn');
+
+    const username = document.getElementById('username');
+    const bankName = document.getElementById('bankName');
+    const ifscCode = document.getElementById('ifscCode');
+    const accountNumber = document.getElementById('accountNumber');
+    const rating = document.getElementById('rating');
+
+    const usernameError = document.getElementById('usernameError');
+    const bankError = document.getElementById('bankError');
+    const ifscError = document.getElementById('ifscError');
+    const accountError = document.getElementById('accountError');
+    const ratingError = document.getElementById('ratingError');
+
+    function validateFields() {
+      const usernameValid = usernameRegex.test(username.value.trim());
+      const bankValid = bankRegex.test(bankName.value.trim());
+      const ifscValid = ifscRegex.test(ifscCode.value.trim());
+      const accountValid = accountRegex.test(accountNumber.value.trim());
+      const ratingValid = ratingRegex.test(rating.value.trim());
+
+      usernameError.style.display = usernameValid ? 'none' : 'block';
+      bankError.style.display = bankValid ? 'none' : 'block';
+      ifscError.style.display = ifscValid ? 'none' : 'block';
+      accountError.style.display = accountValid ? 'none' : 'block';
+      ratingError.style.display = ratingValid ? 'none' : 'block';
+
+      if (usernameValid && bankValid && ifscValid && accountValid && ratingValid) {
+        createBtn.disabled = false;
+        createBtn.classList.add('btn-create-active');
+      } else {
+        createBtn.disabled = true;
+        createBtn.classList.remove('btn-create-active');
+      }
+    }
+
+    [username, bankName, ifscCode, accountNumber, rating].forEach(el => {
+      el.addEventListener('input', validateFields);
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!createBtn.disabled) {
+        alert("The bank account is being created!");
+        window.location.href = "home.html"; // Redirect to Home Page after creation
+      }
+    });
+  </script>
+
+</body>
+</html>

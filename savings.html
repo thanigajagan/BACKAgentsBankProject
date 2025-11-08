@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Open Savings — Back_Yijin's Bank</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+<body style="background-image: url('assets/background.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+
+</head>
+<body class="page-savings">
+
+  <nav class="topbar">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-3">
+        <img src="images/logo.png" alt="logo" class="nav-logo">
+        <span class="brand">Back_Yijin's Bank</span>
+      </div>
+      <div class="nav-links d-flex gap-2 align-items-center">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="mobile.html" class="nav-link">Mobile</a>
+        <a href="savings.html" class="nav-link">Savings</a>
+        <a href="fastag.html" class="nav-link">FASTag</a>
+        <a href="transaction.html" class="nav-link">Transactions</a>
+        <button id="logoutBtn" class="btn btn-outline-danger btn-sm ms-2">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mt-5">
+    <div class="card p-4 shadow">
+      <h5>Open Savings Account</h5>
+      <p class="text-muted small">You are about to open a savings account.</p>
+
+      <div class="d-flex gap-3 mt-3">
+        <button id="s_yes" class="btn custom-btn">Yes</button>
+        <a href="index.html" class="btn btn-outline-secondary">No</a>
+      </div>
+
+      <div id="s_options" class="mt-4 d-none">
+        <h6>Choose Account Category</h6>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="accType" id="acc_dlite" value="D-Lite">
+          <label class="form-check-label" for="acc_dlite">D-Lite SB (MAB ₹1000)</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="accType" id="acc_erainbow" value="E-Rainbow">
+          <label class="form-check-label" for="acc_erainbow">E-Rainbow SB (MAB ₹3000)</label>
+        </div>
+
+        <div class="form-check mt-3">
+          <input id="s_terms" type="checkbox" class="form-check-input">
+          <label class="form-check-label">I accept Terms & Conditions</label>
+        </div>
+
+        <div class="d-grid mt-3">
+          <button id="s_proceed" class="btn custom-btn" disabled>Proceed</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- form card (after proceed) -->
+    <div id="s_form_card" class="card p-4 shadow mt-4 d-none">
+      <h5>Account Opening Details</h5>
+      <form id="savingsForm" novalidate>
+        <div class="mb-2">
+          <label>Full Name</label>
+          <input id="s_name" class="form-control" required pattern="^[A-Za-z ]{3,50}$">
+          <div class="invalid-feedback">Enter valid name</div>
+        </div>
+
+        <div class="mb-2">
+          <label>Mobile</label>
+          <input id="s_mobile" class="form-control" required pattern="^[6-9]\\d{9}$" maxlength="10">
+          <div class="invalid-feedback">Enter valid mobile</div>
+        </div>
+
+        <div class="mb-2">
+          <label>Email</label>
+          <input id="s_email" class="form-control" required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,}$">
+          <div class="invalid-feedback">Enter valid email</div>
+        </div>
+
+        <div class="mb-2">
+          <label>PAN</label>
+          <input id="s_pan" class="form-control" required pattern="^[A-Z]{5}\\d{4}[A-Z]{1}$">
+          <div class="invalid-feedback">Enter PAN</div>
+        </div>
+
+        <div class="d-grid mt-3">
+          <button id="s_create" class="btn custom-btn" disabled>Create Account</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
